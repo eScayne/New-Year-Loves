@@ -225,6 +225,11 @@ h1 {
   margin: 0 0 1.25em;
 }
 
+.wish p:not(.letter-greeting):not(.closing) {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 .wish p:last-child {
   margin-bottom: 0;
 }
