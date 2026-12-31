@@ -3,47 +3,118 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#17112b">
-    <meta name="description" content="A little New Year's wish for my favorite person.">
-    <title>Happy New Year, My Love</title>
+    <meta name="theme-color" content="#09070a">
+    <meta name="description" content="A New Year's wish for Mary Grace.">
+    <title>Happy New Year, My Dear Grace!</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
+    <script src="js/gallery.js" defer></script>
   </head>
   <body>
-    <main class="card">
-      <p class="eyebrow">A little wish for my favorite person</p>
-      <h1>Happy New Year,<br><span>my love.</span></h1>
-      <p class="intro">
-        New year, same favorite person. Here's to more laughter, more little
-        adventures, and making beautiful memories together.
-      </p>
+    <main>
+      <section class="greeting-page" id="greeting">
+        <div class="card">
+          <p class="eyebrow">A little wish for my favorite person</p>
+          <h1>Happy New Year,<br><span>My Dear Grace! ❤️</span></h1>
+          <p class="intro">Mary Grace, Grace, Gha, Babe, Byyy, Loves, Inday...</p>
+          <img
+            class="fireworks"
+            src="images/fireworks.svg"
+            alt="Pink fireworks lighting up a black night sky"
+            width="640"
+            height="360"
+          >
+          <button
+            class="envelope-button"
+            id="wish-button"
+            type="button"
+            aria-label="Open your love letter"
+            aria-expanded="false"
+            aria-controls="letter-page"
+          >
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="9" y="16" width="46" height="34" rx="5"></rect>
+              <path d="m11 20 21 17 21-17"></path>
+              <path class="envelope-heart" d="M32 31c-2-4-8-3-8 2 0 4 8 9 8 9s8-5 8-9c0-5-6-6-8-2Z"></path>
+            </svg>
+          </button>
+          <p class="envelope-hint">Tap the envelope to open your letter</p>
+          <p class="footer">With love, into <span class="year"></span> and beyond.</p>
+        </div>
+      </section>
 
-      <img
-        class="fireworks"
-        src="images/fireworks.svg"
-        alt="Colorful fireworks lighting up the night sky"
-        width="640"
-        height="360"
-      >
+      <section class="letter-page" id="letter-page" hidden>
+        <header class="letter-header">
+          <p class="eyebrow">A little something from my heart</p>
+          <h2>A letter for <span>Grace</span></h2>
+          <button class="back-link" id="back-button" type="button">← Back to the greeting</button>
+        </header>
 
-      <p class="wish" id="wish" hidden>
-        Whatever this year brings, I'm happiest knowing I get to share it with you.
-        Here's to us and all the moments still to come. ❤️
-      </p>
+        <div class="song-player" aria-hidden="true">
+          <iframe
+            id="song-player"
+            title="Background music"
+            width="200"
+            height="200"
+            tabindex="-1"
+            allow="autoplay; encrypted-media"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
 
-      <div class="actions">
-        <button class="button button-primary" id="wish-button" type="button" aria-expanded="false" aria-controls="wish">
-          Open your little note
-        </button>
-        <button class="button button-secondary" id="music-button" type="button">
-          Play our song
-        </button>
-      </div>
-      <p class="music-status" id="music-status" aria-live="polite">
-        Add an MP3 named <code>new-year-song.mp3</code> to the songs folder to add music.
-      </p>
-      <audio id="song" src="songs/new-year-song.mp3" preload="none"></audio>
-      <p class="footer">With love, into <span id="year"></span> and beyond.</p>
+        <article class="wish" id="wish">
+          <p>So many names to call you, yet somehow, one of my favorites will always be Grace. No matter how many nicknames you have or how many ways I get to call you, you'll always remain that very lovable girl who has found her way from my memories straight into my heart.</p>
+
+          <p>Meeting and getting to know you last year was something I never expected. I never thought I'd meet someone like you, let alone fall for the meanest girl I've ever known. And by meanest, I mean the meanest beautiful, the meanest kind, the meanest thoughtful, the meanest funniest, the meanest crybaby, the meanest moody, the meanest hungry, the meanest quiet, the meanest teaser, and most especially, the meanest cutie.</p>
+
+          <p>There are so many sides of you that I've slowly come to know, and I think one of my favorites will always be your smile and those adorable eyebrows of yours. I never imagined I'd fall for even the tiniest details about someone. You probably don't know this, but even your maldita side has a special place in my heart.</p>
+
+          <p>Sometimes, I wonder if it's your way of protecting yourself because of the things you've been through. Whatever the reason, I hope that someday, you'll feel comfortable enough to show me even the softest and sweetest parts of you. And if I get that chance, I'd love to be someone who makes you feel safe enough to do so.</p>
+
+          <p>Do you know that song, Last Christmas? Well, I may have given you a little piece of my heart last Christmas, but this New Year, I'm still here, hoping that someday, you'll be the one who keeps it.</p>
+
+          <p>I know love isn't something we can rush, and I don't want you to feel pressured. I just hope that what we're slowly building becomes something beautiful, genuine, and worth waiting for.</p>
+
+          <p>I hope life treats us both better this year. I hope we'll have more laughter, more silly moments, more memories, more little adventures, and perhaps even more reasons to tease each other. I may not have gotten lucky in everything last year, but getting to know you was definitely one of the sweetest unexpected blessings I received.</p>
+
+          <p>And no matter what happens, I want you to know that you've already become a special part of my heart. I've learned so much about love through knowing you. I've learned that loving someone isn't just about admiring their prettiest sides it's also about appreciating their imperfections, understanding their moods, respecting their pace, and choosing to be patient.</p>
+
+          <blockquote>
+            As the Bible says:<br>
+            “Love is patient, love is kind. It does not envy, it does not boast, it is not proud.”<br>
+            <cite>1 Corinthians 13:4</cite>
+          </blockquote>
+
+          <p>I hope I can continue to show you that kind of love, not just through words, but through my actions, too.</p>
+
+          <p>Thank you for being one of the most unexpected and beautiful chapters of my 2026. I don't know exactly what this year has prepared for us, but I hope there's a little more of you and me in it.</p>
+
+          <p>And if I could wish for one thing, it would be that we get to make more memories together, until one day, we look back and smile at how everything started.</p>
+
+          <p class="closing">Happy New Year, my dearest Grace<br><strong>Love from me...</strong></p>
+        </article>
+
+        <section class="gallery-section" aria-labelledby="gallery-title">
+          <p class="eyebrow">Little moments, kept close</p>
+          <h2 id="gallery-title">Our <span>memories.</span></h2>
+          <p class="gallery-hint">Ten little frames for all the moments I want to remember with you.</p>
+
+          <div class="gallery-grid" aria-label="Photo memories together">
+            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">01</span></div><figcaption>One of my favorite moments</figcaption></figure>
+            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">02</span></div><figcaption>A little adventure</figcaption></figure>
+            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">03</span></div><figcaption>That beautiful smile</figcaption></figure>
+            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">04</span></div><figcaption>Just us being us</figcaption></figure>
+            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">05</span></div><figcaption>A day worth keeping</figcaption></figure>
+            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">06</span></div><figcaption>Our silly side</figcaption></figure>
+            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">07</span></div><figcaption>A sweet little memory</figcaption></figure>
+            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">08</span></div><figcaption>Somewhere with you</figcaption></figure>
+            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">09</span></div><figcaption>One to smile about</figcaption></figure>
+            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">10</span></div><figcaption>More memories to come</figcaption></figure>
+          </div>
+        </section>
+        <p class="footer letter-footer">With love, into <span class="year"></span> and beyond.</p>
+      </section>
     </main>
   </body>
 </html>

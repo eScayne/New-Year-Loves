@@ -5,14 +5,17 @@ and JavaScript.
 
 ## Run it
 
-Open `index.html` in a browser, or serve this folder with any static web server.
+Serve this folder with any static web server and open `index.html`. The envelope
+opens the letter and starts the linked YouTube song as background music.
 
 ## Folder layout
 
-- `index.html` - page content
+- `index.html` - greeting, letter, and photo gallery
 - `css/style.css` - layout and styling
-- `js/script.js` - note and music controls
+- `js/script.js` - envelope, letter, and music controls
+- `js/gallery.js` - photo-frame parallax
 - `images/fireworks.svg` - page illustration
-- `songs/` - optional music; see `songs/README.md`
 
-To enable the music button, add an MP3 named `new-year-song.mp3` to `songs/`.
+The gallery has ten numbered photo frames below the letter. To add a photo,
+place it in `images/gallery/` and replace its matching numbered placeholder in
+`index.html` with an image element.

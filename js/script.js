@@ -1,33 +1,27 @@
-const wishButton = document.querySelector("#wish-button");
-const wish = document.querySelector("#wish");
-const musicButton = document.querySelector("#music-button");
-const musicStatus = document.querySelector("#music-status");
-const song = document.querySelector("#song");
+const envelopeButton = document.querySelector("#wish-button");
+const letterPage = document.querySelector("#letter-page");
+const backButton = document.querySelector("#back-button");
+const songPlayer = document.querySelector("#song-player");
 
-document.querySelector("#year").textContent = new Date().getFullYear();
-
-wishButton.addEventListener("click", () => {
-  const isOpen = wishButton.getAttribute("aria-expanded") === "true";
-  wish.hidden = isOpen;
-  wishButton.setAttribute("aria-expanded", String(!isOpen));
-  wishButton.textContent = isOpen ? "Open your little note" : "Close your little note";
+document.querySelectorAll(".year").forEach((year) => {
+  year.textContent = new Date().getFullYear();
 });
 
-musicButton.addEventListener("click", async () => {
-  if (song.paused) {
-    try {
-      await song.play();
-      musicButton.textContent = "Pause our song";
-      musicStatus.textContent = "";
-    } catch {
-      musicStatus.textContent = "Add songs/new-year-song.mp3 to play music.";
-    }
-  } else {
-    song.pause();
-    musicButton.textContent = "Play our song";
-  }
+envelopeButton.addEventListener("click", () => {
+  letterPage.hidden = false;
+  envelopeButton.setAttribute("aria-expanded", "true");
+  songPlayer.src = "https://www.youtube-nocookie.com/embed/Pdd68YyFbCQ?autoplay=1&playsinline=1&rel=0";
+  letterPage.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
 });
 
-song.addEventListener("ended", () => {
-  musicButton.textContent = "Play our song";
+backButton.addEventListener("click", () => {
+  songPlayer.removeAttribute("src");
+  letterPage.hidden = true;
+  envelopeButton.setAttribute("aria-expanded", "false");
+  document.querySelector("#greeting").scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
+  envelopeButton.focus();
 });

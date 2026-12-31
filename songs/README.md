@@ -1,4 +1,4 @@
 # Song
 
-To add music, place an MP3 in this folder named `new-year-song.mp3`.
-The play button in `index.html` will use that file.
+The greeting streams its song from YouTube when the love-letter envelope is
+opened. No downloaded audio file is needed.
