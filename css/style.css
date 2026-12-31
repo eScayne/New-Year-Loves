@@ -10,6 +10,12 @@
   font-optical-sizing: auto;
 }
 
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -19,6 +25,7 @@ body {
   min-height: 100svh;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
   background:
     radial-gradient(ellipse at 50% 0, rgb(255 63 143 / 18%), transparent 48%),
     radial-gradient(circle at 15% 85%, rgb(255 105 180 / 10%), transparent 25%),
@@ -28,10 +35,15 @@ body {
 #fireworks-bg {
   position: fixed;
   z-index: 0;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
   pointer-events: none;
 }
 

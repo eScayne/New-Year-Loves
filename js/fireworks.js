@@ -15,8 +15,19 @@
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
+    const viewport = window.visualViewport;
+    width = Math.max(
+      document.documentElement.clientWidth,
+      window.innerWidth,
+      viewport ? viewport.width : 0
+    );
+    height = Math.max(
+      document.documentElement.clientHeight,
+      window.innerHeight,
+      viewport ? viewport.height : 0
+    );
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -159,6 +170,9 @@
 
   resize();
   window.addEventListener("resize", resize, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", resize, { passive: true });
+  }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
     else start();
