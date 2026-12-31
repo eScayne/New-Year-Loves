@@ -13,6 +13,7 @@ opens the letter and starts the uploaded MP3 in `songs/` as background music.
 - `index.html` - greeting, letter, and photo gallery
 - `css/style.css` - layout and styling
 - `js/script.js` - envelope, letter, and music controls
+- `js/fireworks.js` - animated, reduced-motion-aware background fireworks
 - `js/gallery.js` - auto-advancing, swipeable memory carousel
 - `images/fireworks.svg` - page illustration
 

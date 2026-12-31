@@ -25,6 +25,21 @@ body {
     linear-gradient(145deg, #050405, #140912 55%, #050405);
 }
 
+#fireworks-bg {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
 .greeting-page {
   min-height: 100svh;
   display: grid;
