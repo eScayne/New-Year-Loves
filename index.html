@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17112b">
+    <meta name="description" content="A little New Year's wish for my favorite person.">
+    <title>Happy New Year, My Love</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">A little wish for my favorite person</p>
+      <h1>Happy New Year,<br><span>my love.</span></h1>
+      <p class="intro">
+        New year, same favorite person. Here's to more laughter, more little
+        adventures, and making beautiful memories together.
+      </p>
+
+      <img
+        class="fireworks"
+        src="images/fireworks.svg"
+        alt="Colorful fireworks lighting up the night sky"
+        width="640"
+        height="360"
+      >
+
+      <p class="wish" id="wish" hidden>
+        Whatever this year brings, I'm happiest knowing I get to share it with you.
+        Here's to us and all the moments still to come. ❤️
+      </p>
+
+      <div class="actions">
+        <button class="button button-primary" id="wish-button" type="button" aria-expanded="false" aria-controls="wish">
+          Open your little note
+        </button>
+        <button class="button button-secondary" id="music-button" type="button">
+          Play our song
+        </button>
+      </div>
+      <p class="music-status" id="music-status" aria-live="polite">
+        Add an MP3 named <code>new-year-song.mp3</code> to the songs folder to add music.
+      </p>
+      <audio id="song" src="songs/new-year-song.mp3" preload="none"></audio>
+      <p class="footer">With love, into <span id="year"></span> and beyond.</p>
+    </main>
+  </body>
+</html>

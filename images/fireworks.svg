@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title id="title">Fireworks over a quiet midnight sky</title>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#36234f"/>
+      <stop offset="1" stop-color="#17112b"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffd78c" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ffd78c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#sky)"/>
+  <circle cx="200" cy="138" r="108" fill="url(#glow)"/>
+  <circle cx="442" cy="102" r="95" fill="url(#glow)"/>
+  <g fill="#fff0c2">
+    <circle cx="80" cy="58" r="2"/><circle cx="330" cy="49" r="2"/>
+    <circle cx="562" cy="63" r="2"/><circle cx="514" cy="188" r="1.5"/>
+    <circle cx="120" cy="200" r="1.5"/><circle cx="374" cy="163" r="1.5"/>
+  </g>
+  <g stroke-linecap="round" stroke-width="4">
+    <g stroke="#f4a8ba">
+      <path d="M200 42v28M200 206v28M104 138h28M268 138h28"/>
+      <path d="m132 70 20 20m96 96 20 20m0-136-20 20m-96 96-20 20"/>
+    </g>
+    <g stroke="#ffd78c">
+      <path d="M442 27v23M442 154v23M373 102h23M488 102h23"/>
+      <path d="m393 53 16 16m66 66 16 16m0-98-16 16m-66 66-16 16"/>
+    </g>
+  </g>
+  <circle cx="200" cy="138" r="5" fill="#fff0c2"/>
+  <circle cx="442" cy="102" r="4" fill="#fff0c2"/>
+  <path d="M0 303q85-30 170 0t170 0 170 0 130 0v57H0Z" fill="#211631"/>
+  <path d="M0 326q105-25 210 0t210 0 220 0v34H0Z" fill="#17112b"/>
+</svg>
