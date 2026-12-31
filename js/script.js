@@ -12,13 +12,16 @@ envelopeButton.addEventListener("click", () => {
   greetingPage.hidden = true;
   letterPage.hidden = false;
   envelopeButton.setAttribute("aria-expanded", "true");
-  songPlayer.src = "https://www.youtube-nocookie.com/embed/Pdd68YyFbCQ?autoplay=1&playsinline=1&rel=0";
+  songPlayer.play().catch(() => {
+    // The browser may require another direct user gesture before playback.
+  });
   window.scrollTo({ top: 0, behavior: "auto" });
   backButton.focus();
 });
 
 backButton.addEventListener("click", () => {
-  songPlayer.removeAttribute("src");
+  songPlayer.pause();
+  songPlayer.currentTime = 0;
   letterPage.hidden = true;
   greetingPage.hidden = false;
   envelopeButton.setAttribute("aria-expanded", "false");

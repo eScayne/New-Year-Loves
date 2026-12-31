@@ -272,7 +272,7 @@ h1 {
   pointer-events: none;
 }
 
-.song-player iframe {
+.song-player audio {
   display: block;
   width: 200px;
   height: 200px;

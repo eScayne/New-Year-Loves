@@ -1,4 +1,4 @@
 # Song
 
-The greeting streams its song from YouTube when the love-letter envelope is
-opened. No downloaded audio file is needed.
+The greeting plays `Taylor Swift - Enchanted Piano Cover with Strings (with Lyrics & PIANO SHEET).mp3`
+when the love-letter envelope is opened.

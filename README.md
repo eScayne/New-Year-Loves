@@ -6,7 +6,7 @@ and JavaScript.
 ## Run it
 
 Serve this folder with any static web server and open `index.html`. The envelope
-opens the letter and starts the linked YouTube song as background music.
+opens the letter and starts the uploaded MP3 in `songs/` as background music.
 
 ## Folder layout
 
