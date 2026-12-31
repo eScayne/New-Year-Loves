@@ -2,27 +2,14 @@ const carousel = document.querySelector("#memory-carousel");
 
 if (carousel) {
   const slides = [...carousel.querySelectorAll(".memory-frame")];
-  const previousButton = document.querySelector("#gallery-previous");
-  const nextButton = document.querySelector("#gallery-next");
-  const playButton = document.querySelector("#gallery-play");
   const count = document.querySelector("#gallery-count");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const interval = 10000;
   let currentIndex = 0;
-  let isPlaying = !reduceMotion;
+  const isPlaying = !reduceMotion;
   let isVisible = false;
   let timer;
   let pointerStart;
-
-  slides.forEach((slide) => {
-    const image = slide.querySelector("img");
-    if (image) {
-      image.addEventListener("load", () => slide.classList.add("has-photo"));
-      if (image.complete && image.naturalWidth) {
-        slide.classList.add("has-photo");
-      }
-    }
-  });
 
   function clearTimer() {
     window.clearTimeout(timer);
@@ -39,22 +26,14 @@ if (carousel) {
   function showSlide(index) {
     currentIndex = (index + slides.length) % slides.length;
     slides.forEach((slide, slideIndex) => {
-      slide.hidden = slideIndex !== currentIndex;
+      const isActive = slideIndex === currentIndex;
+      slide.classList.toggle("is-active", isActive);
+      slide.setAttribute("aria-hidden", String(!isActive));
+      slide.inert = !isActive;
     });
     count.textContent = `${currentIndex + 1} / ${slides.length}`;
     scheduleNext();
   }
-
-  function setPlaying(playing) {
-    isPlaying = playing;
-    playButton.textContent = isPlaying ? "Pause slideshow" : "Play slideshow";
-    playButton.setAttribute("aria-label", playButton.textContent);
-    scheduleNext();
-  }
-
-  previousButton.addEventListener("click", () => showSlide(currentIndex - 1));
-  nextButton.addEventListener("click", () => showSlide(currentIndex + 1));
-  playButton.addEventListener("click", () => setPlaying(!isPlaying));
 
   carousel.querySelector(".gallery-slides").addEventListener("pointerdown", (event) => {
     if (event.isPrimary) {
@@ -92,5 +71,5 @@ if (carousel) {
     scheduleNext();
   }
 
-  setPlaying(isPlaying);
+  showSlide(currentIndex);
 }

@@ -297,19 +297,35 @@ h1 {
   margin: 0 auto;
 }
 
+.gallery-slides {
+  display: grid;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
 .memory-frame {
+  grid-area: 1 / 1;
   min-width: 0;
   margin: 0;
   padding: 10px 10px 16px;
   overflow: hidden;
+  opacity: 0;
   border: 1px solid rgb(255 119 173 / 32%);
   border-radius: 18px;
   background: linear-gradient(145deg, #25111c, #0b080b 65%);
   box-shadow: 0 12px 30px rgb(0 0 0 / 30%);
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 450ms ease, transform 450ms ease, visibility 450ms;
+  visibility: hidden;
 }
 
-.memory-frame[hidden] {
-  display: none;
+.memory-frame.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+  z-index: 1;
 }
 
 .memory-frame:hover {
@@ -349,20 +365,6 @@ h1 {
   object-fit: cover;
 }
 
-.photo-window img[hidden] {
-  display: none;
-}
-
-.photo-placeholder {
-  color: rgb(255 193 215 / 75%);
-  font: italic clamp(3rem, 11vw, 6rem)/1 Georgia, "Times New Roman", serif;
-  text-shadow: 0 0 32px rgb(255 119 173 / 45%);
-}
-
-.has-photo .photo-placeholder {
-  display: none;
-}
-
 .memory-frame figcaption {
   display: grid;
   gap: 7px;
@@ -380,44 +382,8 @@ h1 {
   font: 0.9rem/1.6 Arial, sans-serif;
 }
 
-.gallery-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 16px;
-}
-
-.gallery-control {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 8px 13px;
-  border: 1px solid rgb(255 119 173 / 42%);
-  border-radius: 999px;
-  color: #fff3f8;
-  background: #210f19;
-  cursor: pointer;
-  font: 600 0.9rem/1.2 Arial, sans-serif;
-}
-
-.gallery-control:hover {
-  border-color: #ff88ba;
-  background: #351323;
-}
-
-.gallery-control:focus-visible {
-  outline: 3px solid #ffb0cd;
-  outline-offset: 3px;
-}
-
-.gallery-control:first-child,
-.gallery-control:nth-of-type(2) {
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
 .gallery-count {
-  min-width: 56px;
+  margin: 14px 0 0;
   color: #eadce4;
   font: 600 0.85rem/1 Arial, sans-serif;
 }
@@ -461,13 +427,6 @@ h1 {
     padding: 7px 7px 12px;
   }
 
-  .gallery-controls {
-    gap: 9px;
-  }
-
-  .gallery-play {
-    padding-inline: 12px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

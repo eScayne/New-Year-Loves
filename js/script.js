@@ -15,8 +15,8 @@ envelopeButton.addEventListener("click", () => {
   songPlayer.play().catch(() => {
     // The browser may require another direct user gesture before playback.
   });
-  window.scrollTo({ top: 0, behavior: "auto" });
-  backButton.focus();
+  backButton.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
 });
 
 backButton.addEventListener("click", () => {
@@ -25,6 +25,6 @@ backButton.addEventListener("click", () => {
   letterPage.hidden = true;
   greetingPage.hidden = false;
   envelopeButton.setAttribute("aria-expanded", "false");
-  window.scrollTo({ top: 0, behavior: "auto" });
-  envelopeButton.focus();
+  envelopeButton.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
 });

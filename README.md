@@ -13,10 +13,9 @@ opens the letter and starts the uploaded MP3 in `songs/` as background music.
 - `index.html` - greeting, letter, and photo gallery
 - `css/style.css` - layout and styling
 - `js/script.js` - envelope, letter, and music controls
-- `js/gallery.js` - photo-frame parallax
+- `js/gallery.js` - auto-advancing, swipeable memory carousel
 - `images/fireworks.svg` - page illustration
 
 The gallery is a ten-slide carousel below the letter. It advances every ten
-seconds, wraps in both directions, and supports swipe gestures and previous /
-next controls. To add a photo, place it in `images/gallery/` and replace its
-matching numbered placeholder in `index.html` with an image element.
+seconds, wraps automatically, and supports swipe gestures. Its photos are
+loaded from the `images/` folder and its slides can be changed in `index.html`.
