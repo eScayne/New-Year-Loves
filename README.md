@@ -6,19 +6,16 @@ and JavaScript.
 ## Run it
 
 Serve this folder with any static web server and open `index.html`. The envelope
-opens the letter, and the music can be started or paused with the control below
-the salutation.
+opens the letter and starts the uploaded MP3 in `songs/` as background music.
 
 ## Folder layout
 
 - `index.html` - greeting, letter, and photo gallery
-- `css/style.css` - layout, styling, starfield, and closing fireworks
+- `css/style.css` - layout and styling
 - `js/script.js` - envelope, letter, and music controls
 - `js/gallery.js` - auto-advancing, swipeable memory carousel
-- `images/fireworks.svg` - reusable fireworks illustration
+- `images/fireworks.svg` - page illustration
 
-The gallery is an eighteen-slide carousel below the letter. It advances every
-ten seconds, wraps automatically, and supports tapping either side of a photo
-to navigate. Dated photos are shown chronologically, followed by the remaining
-photos in filename order. Its photos are loaded from the `images/` folder and
-its slides can be changed in `index.html`.
+The gallery is a fifteen-slide carousel below the letter. It advances every
+ten seconds, wraps automatically, and supports swipe gestures. Its photos are
+loaded from the `images/` folder and its slides can be changed in `index.html`.
