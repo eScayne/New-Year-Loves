@@ -1,31 +1,96 @@
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const carousel = document.querySelector("#memory-carousel");
 
-document.querySelectorAll("[data-parallax]").forEach((frame) => {
-  const image = frame.querySelector("img");
-  if (image) {
-    image.addEventListener("load", () => frame.classList.add("has-photo"));
-    if (image.complete && image.naturalWidth) {
-      frame.classList.add("has-photo");
+if (carousel) {
+  const slides = [...carousel.querySelectorAll(".memory-frame")];
+  const previousButton = document.querySelector("#gallery-previous");
+  const nextButton = document.querySelector("#gallery-next");
+  const playButton = document.querySelector("#gallery-play");
+  const count = document.querySelector("#gallery-count");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const interval = 10000;
+  let currentIndex = 0;
+  let isPlaying = !reduceMotion;
+  let isVisible = false;
+  let timer;
+  let pointerStart;
+
+  slides.forEach((slide) => {
+    const image = slide.querySelector("img");
+    if (image) {
+      image.addEventListener("load", () => slide.classList.add("has-photo"));
+      if (image.complete && image.naturalWidth) {
+        slide.classList.add("has-photo");
+      }
+    }
+  });
+
+  function clearTimer() {
+    window.clearTimeout(timer);
+    timer = undefined;
+  }
+
+  function scheduleNext() {
+    clearTimer();
+    if (isPlaying && isVisible && !document.hidden) {
+      timer = window.setTimeout(() => showSlide(currentIndex + 1), interval);
     }
   }
 
-  if (!reduceMotion) {
-    frame.addEventListener("pointermove", (event) => {
-      const bounds = frame.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      frame.style.setProperty("--tilt-x", `${x * 5}deg`);
-      frame.style.setProperty("--tilt-y", `${y * -5}deg`);
-      frame.style.setProperty("--image-x", `${x * -10}px`);
-      frame.style.setProperty("--image-y", `${y * -10}px`);
+  function showSlide(index) {
+    currentIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      slide.hidden = slideIndex !== currentIndex;
     });
-
-    frame.addEventListener("pointerleave", () => {
-      frame.style.setProperty("--tilt-x", "0deg");
-      frame.style.setProperty("--tilt-y", "0deg");
-      frame.style.setProperty("--image-x", "0px");
-      frame.style.setProperty("--image-y", "0px");
-    });
+    count.textContent = `${currentIndex + 1} / ${slides.length}`;
+    scheduleNext();
   }
-});
 
+  function setPlaying(playing) {
+    isPlaying = playing;
+    playButton.textContent = isPlaying ? "Pause slideshow" : "Play slideshow";
+    playButton.setAttribute("aria-label", playButton.textContent);
+    scheduleNext();
+  }
+
+  previousButton.addEventListener("click", () => showSlide(currentIndex - 1));
+  nextButton.addEventListener("click", () => showSlide(currentIndex + 1));
+  playButton.addEventListener("click", () => setPlaying(!isPlaying));
+
+  carousel.querySelector(".gallery-slides").addEventListener("pointerdown", (event) => {
+    if (event.isPrimary) {
+      pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+  });
+
+  carousel.querySelector(".gallery-slides").addEventListener("pointerup", (event) => {
+    if (!pointerStart || event.pointerId !== pointerStart.id) {
+      return;
+    }
+
+    const deltaX = event.clientX - pointerStart.x;
+    const deltaY = event.clientY - pointerStart.y;
+    pointerStart = undefined;
+    if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      showSlide(currentIndex + (deltaX < 0 ? 1 : -1));
+    }
+  });
+
+  carousel.querySelector(".gallery-slides").addEventListener("pointercancel", () => {
+    pointerStart = undefined;
+  });
+
+  document.addEventListener("visibilitychange", scheduleNext);
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      scheduleNext();
+    });
+    observer.observe(carousel);
+  } else {
+    isVisible = true;
+    scheduleNext();
+  }
+
+  setPlaying(isPlaying);
+}

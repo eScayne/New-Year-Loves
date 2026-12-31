@@ -87,19 +87,63 @@
         <section class="gallery-section" aria-labelledby="gallery-title">
           <p class="eyebrow">Little moments, kept close</p>
           <h2 id="gallery-title">Our <span>memories.</span></h2>
-          <p class="gallery-hint">Ten little frames for all the moments I want to remember with you.</p>
+          <p class="gallery-hint">Swipe through each memory, or sit back and let them change every 10 seconds.</p>
 
-          <div class="gallery-grid" aria-label="Photo memories together">
-            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">01</span></div><figcaption>One of my favorite moments</figcaption></figure>
-            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">02</span></div><figcaption>A little adventure</figcaption></figure>
-            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">03</span></div><figcaption>That beautiful smile</figcaption></figure>
-            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">04</span></div><figcaption>Just us being us</figcaption></figure>
-            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">05</span></div><figcaption>A day worth keeping</figcaption></figure>
-            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">06</span></div><figcaption>Our silly side</figcaption></figure>
-            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">07</span></div><figcaption>A sweet little memory</figcaption></figure>
-            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">08</span></div><figcaption>Somewhere with you</figcaption></figure>
-            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">09</span></div><figcaption>One to smile about</figcaption></figure>
-            <figure class="memory-frame" data-parallax><div class="photo-window"><span class="photo-placeholder">10</span></div><figcaption>More memories to come</figcaption></figure>
+          <div
+            class="gallery-carousel"
+            id="memory-carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Photo memories together"
+          >
+            <div class="gallery-slides" aria-live="off">
+              <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="1 of 10">
+                <div class="photo-window"><span class="photo-placeholder">01</span></div>
+                <figcaption><strong>One of my favorite moments</strong><span>Some moments stay with me long after the day is over.</span></figcaption>
+              </figure>
+              <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="2 of 10" hidden>
+                <div class="photo-window"><span class="photo-placeholder">02</span></div>
+                <figcaption><strong>A little adventure</strong><span>Every little adventure feels brighter when we share it.</span></figcaption>
+              </figure>
+              <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="3 of 10" hidden>
+                <div class="photo-window"><span class="photo-placeholder">03</span></div>
+                <figcaption><strong>That beautiful smile</strong><span>Your smile has a way of making an ordinary day special.</span></figcaption>
+              </figure>
+              <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="4 of 10" hidden>
+                <div class="photo-window"><span class="photo-placeholder">04</span></div>
+                <figcaption><strong>Just us being us</strong><span>The little things feel just right when I get to be myself with you.</span></figcaption>
+              </figure>
+              <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="5 of 10" hidden>
+                <div class="photo-window"><span class="photo-placeholder">05</span></div>
+                <figcaption><strong>A day worth keeping</strong><span>A day I would happily replay whenever I need a reason to smile.</span></figcaption>
+              </figure>
+              <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="6 of 10" hidden>
+                <div class="photo-window"><span class="photo-placeholder">06</span></div>
+                <figcaption><strong>Our silly side</strong><span>My favorite laughs are the ones we don't have to explain.</span></figcaption>
+              </figure>
+              <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="7 of 10" hidden>
+                <div class="photo-window"><span class="photo-placeholder">07</span></div>
+                <figcaption><strong>A sweet little memory</strong><span>A small moment that somehow means a whole lot to me.</span></figcaption>
+              </figure>
+              <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="8 of 10" hidden>
+                <div class="photo-window"><span class="photo-placeholder">08</span></div>
+                <figcaption><strong>Somewhere with you</strong><span>Wherever we are, being there together is what matters.</span></figcaption>
+              </figure>
+              <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="9 of 10" hidden>
+                <div class="photo-window"><span class="photo-placeholder">09</span></div>
+                <figcaption><strong>One to smile about</strong><span>A memory that still brings a little warmth to my day.</span></figcaption>
+              </figure>
+              <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="10 of 10" hidden>
+                <div class="photo-window"><span class="photo-placeholder">10</span></div>
+                <figcaption><strong>More memories to come</strong><span>Here's to all the little moments we haven't made yet.</span></figcaption>
+              </figure>
+            </div>
+            <div class="gallery-controls" role="group" aria-label="Slideshow controls">
+              <button class="gallery-control" id="gallery-previous" type="button" aria-label="Previous memory">‹</button>
+              <span class="gallery-count" id="gallery-count" aria-live="polite">1 / 10</span>
+              <button class="gallery-control" id="gallery-next" type="button" aria-label="Next memory">›</button>
+              <button class="gallery-control gallery-play" id="gallery-play" type="button">Pause slideshow</button>
+            </div>
           </div>
         </section>
         <p class="footer letter-footer">With love, into <span class="year"></span> and beyond.</p>
