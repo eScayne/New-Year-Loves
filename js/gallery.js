@@ -1,7 +1,8 @@
 const carousel = document.querySelector("#memory-carousel");
 
 if (carousel) {
-  const slides = [...carousel.querySelectorAll(".memory-frame")];
+  const track = carousel.querySelector(".gallery-slides");
+  const slides = [...track.querySelectorAll(".memory-frame")];
   const count = document.querySelector("#gallery-count");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const interval = 10000;
@@ -10,6 +11,19 @@ if (carousel) {
   let isVisible = false;
   let timer;
   let pointerStart;
+  let isAtForwardClone = false;
+  let isAtBackwardClone = false;
+
+  [slides.at(-1), slides[0]].forEach((slide, index) => {
+    const clone = slide.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    clone.inert = true;
+    if (index === 0) {
+      track.prepend(clone);
+    } else {
+      track.append(clone);
+    }
+  });
 
   function clearTimer() {
     window.clearTimeout(timer);
@@ -24,24 +38,43 @@ if (carousel) {
   }
 
   function showSlide(index) {
+    const wrapsForward = currentIndex === slides.length - 1 && index === slides.length;
+    const wrapsBackward = currentIndex === 0 && index === -1;
     currentIndex = (index + slides.length) % slides.length;
     slides.forEach((slide, slideIndex) => {
       const isActive = slideIndex === currentIndex;
-      slide.classList.toggle("is-active", isActive);
       slide.setAttribute("aria-hidden", String(!isActive));
       slide.inert = !isActive;
     });
+    isAtForwardClone = wrapsForward;
+    isAtBackwardClone = wrapsBackward;
+    const trackIndex = wrapsForward ? slides.length + 1 : wrapsBackward ? 0 : currentIndex + 1;
+    const offset = trackIndex === 0 ? 0 : -trackIndex * 100;
+    track.style.transform = `translate3d(${offset}%, 0, 0)`;
     count.textContent = `${currentIndex + 1} / ${slides.length}`;
     scheduleNext();
   }
 
-  carousel.querySelector(".gallery-slides").addEventListener("pointerdown", (event) => {
+  track.addEventListener("transitionend", (event) => {
+    if (event.target !== track || event.propertyName !== "transform" || (!isAtForwardClone && !isAtBackwardClone)) {
+      return;
+    }
+
+    isAtForwardClone = false;
+    isAtBackwardClone = false;
+    track.style.transition = "none";
+    track.style.transform = `translate3d(-${(currentIndex + 1) * 100}%, 0, 0)`;
+    track.getBoundingClientRect();
+    track.style.removeProperty("transition");
+  });
+
+  track.addEventListener("pointerdown", (event) => {
     if (event.isPrimary) {
       pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
     }
   });
 
-  carousel.querySelector(".gallery-slides").addEventListener("pointerup", (event) => {
+  track.addEventListener("pointerup", (event) => {
     if (!pointerStart || event.pointerId !== pointerStart.id) {
       return;
     }
@@ -54,7 +87,7 @@ if (carousel) {
     }
   });
 
-  carousel.querySelector(".gallery-slides").addEventListener("pointercancel", () => {
+  track.addEventListener("pointercancel", () => {
     pointerStart = undefined;
   });
 

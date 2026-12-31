@@ -16,6 +16,6 @@ opens the letter and starts the uploaded MP3 in `songs/` as background music.
 - `js/gallery.js` - auto-advancing, swipeable memory carousel
 - `images/fireworks.svg` - page illustration
 
-The gallery is a ten-slide carousel below the letter. It advances every ten
-seconds, wraps automatically, and supports swipe gestures. Its photos are
+The gallery is a fifteen-slide carousel below the letter. It advances every
+ten seconds, wraps automatically, and supports swipe gestures. Its photos are
 loaded from the `images/` folder and its slides can be changed in `index.html`.
