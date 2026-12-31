@@ -10,9 +10,20 @@ if (carousel) {
   const isPlaying = !reduceMotion;
   let isVisible = false;
   let timer;
-  let pointerStart;
   let isAtForwardClone = false;
   let isAtBackwardClone = false;
+
+  slides.forEach((slide) => {
+    const photoWindow = slide.querySelector(".photo-window");
+    ["previous", "next"].forEach((direction) => {
+      const hotspot = document.createElement("button");
+      hotspot.type = "button";
+      hotspot.className = `photo-hotspot photo-hotspot--${direction}`;
+      hotspot.dataset.step = direction === "next" ? "1" : "-1";
+      hotspot.setAttribute("aria-label", `${direction === "next" ? "Next" : "Previous"} photo`);
+      photoWindow.append(hotspot);
+    });
+  });
 
   [slides.at(-1), slides[0]].forEach((slide, index) => {
     const clone = slide.cloneNode(true);
@@ -55,6 +66,13 @@ if (carousel) {
     scheduleNext();
   }
 
+  track.addEventListener("click", (event) => {
+    const hotspot = event.target.closest(".photo-hotspot");
+    if (hotspot) {
+      showSlide(currentIndex + Number(hotspot.dataset.step));
+    }
+  });
+
   track.addEventListener("transitionend", (event) => {
     if (event.target !== track || event.propertyName !== "transform" || (!isAtForwardClone && !isAtBackwardClone)) {
       return;
@@ -66,29 +84,6 @@ if (carousel) {
     track.style.transform = `translate3d(-${(currentIndex + 1) * 100}%, 0, 0)`;
     track.getBoundingClientRect();
     track.style.removeProperty("transition");
-  });
-
-  track.addEventListener("pointerdown", (event) => {
-    if (event.isPrimary) {
-      pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    }
-  });
-
-  track.addEventListener("pointerup", (event) => {
-    if (!pointerStart || event.pointerId !== pointerStart.id) {
-      return;
-    }
-
-    const deltaX = event.clientX - pointerStart.x;
-    const deltaY = event.clientY - pointerStart.y;
-    pointerStart = undefined;
-    if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
-      showSlide(currentIndex + (deltaX < 0 ? 1 : -1));
-    }
-  });
-
-  track.addEventListener("pointercancel", () => {
-    pointerStart = undefined;
   });
 
   document.addEventListener("visibilitychange", scheduleNext);

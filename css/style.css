@@ -300,7 +300,6 @@ h1 {
 .gallery-viewport {
   overflow: hidden;
   border-radius: 18px;
-  touch-action: pan-y;
 }
 
 .gallery-slides {
@@ -337,6 +336,39 @@ h1 {
   background:
     radial-gradient(ellipse at 50% 110%, rgb(255 119 173 / 30%), transparent 53%),
     linear-gradient(145deg, #351326, #120b11 70%);
+}
+
+.photo-hotspot {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.photo-hotspot--previous {
+  left: 0;
+}
+
+.photo-hotspot--next {
+  right: 0;
+}
+
+.photo-hotspot--previous:hover {
+  background: linear-gradient(90deg, rgb(0 0 0 / 18%), transparent);
+}
+
+.photo-hotspot--next:hover {
+  background: linear-gradient(270deg, rgb(0 0 0 / 18%), transparent);
+}
+
+.photo-hotspot:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
 }
 
 .memory-frame:nth-child(3n + 2) .photo-window {
