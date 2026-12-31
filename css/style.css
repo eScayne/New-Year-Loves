@@ -160,9 +160,9 @@ h1 {
 
 .card > .footer {
   position: absolute;
-  right: 12px;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  left: 12px;
+  right: 0;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 0;
   margin: 0;
 }
 
@@ -453,14 +453,70 @@ h1 {
 
 
 .footer {
+  display: grid;
+  justify-items: center;
+  box-sizing: border-box;
+  width: 100%;
   margin: 34px 0 0;
-  color: #cbb6c2;
-  font-size: 0.95rem;
-  font-style: italic;
+  padding: 22px 24px 18px;
+  color: #d8e0f1;
+  background: #101e42;
+  border-top: 1px solid #4b5f91;
+  border-bottom: 1px solid #4b5f91;
+  font-family: Arial, sans-serif;
+  font-style: normal;
+  text-align: center;
 }
 
 .letter-footer {
   text-align: center;
+}
+
+.footer-headline {
+  color: #ffffff;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  line-height: 1.35;
+  font-style: italic;
+}
+
+.footer-wish {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 18px 12px;
+  color: #cbd4e8;
+  background: #18294f;
+  border-top: 1px solid #465985;
+  border-bottom: 1px solid #465985;
+  font-size: clamp(0.78rem, 2.5vw, 0.96rem);
+  line-height: 1.45;
+}
+
+.footer-signoff {
+  margin-top: 18px;
+  color: #ffbacb;
+  font-size: clamp(1.05rem, 3vw, 1.25rem);
+  line-height: 1.2;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.footer-name {
+  margin-top: 12px;
+  color: #ffffff;
+  font-size: clamp(1.25rem, 4vw, 1.55rem);
+  line-height: 1.2;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.footer-heart {
+  display: inline-block;
+  margin-left: 2px;
+  color: #d9deea;
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  transform: translateY(-1px);
 }
 
 @keyframes appear {
