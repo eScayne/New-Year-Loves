@@ -15,16 +15,7 @@
     <main>
       <section class="greeting-page" id="greeting">
         <div class="card">
-          <p class="eyebrow">A little wish for my favorite person</p>
           <h1>Happy New Year,<br><span>My Dear Grace! ❤️</span></h1>
-          <p class="intro">Mary Grace, Grace, Gha, Babe, Byyy, Loves, Inday...</p>
-          <img
-            class="fireworks"
-            src="images/fireworks.svg"
-            alt="Pink fireworks lighting up a black night sky"
-            width="640"
-            height="360"
-          >
           <button
             class="envelope-button"
             id="wish-button"
@@ -48,7 +39,6 @@
         <header class="letter-header">
           <p class="eyebrow">A little something from my heart</p>
           <h2>A letter for <span>Grace</span></h2>
-          <button class="back-link" id="back-button" type="button">← Back to the greeting</button>
         </header>
 
         <div class="song-player" aria-hidden="true">
@@ -64,6 +54,7 @@
         </div>
 
         <article class="wish" id="wish">
+          <p class="letter-greeting">Mary Grace, Grace, Gha, Babe, Byyy, Loves, Inday...</p>
           <p>So many names to call you, yet somehow, one of my favorites will always be Grace. No matter how many nicknames you have or how many ways I get to call you, you'll always remain that very lovable girl who has found her way from my memories straight into my heart.</p>
 
           <p>Meeting and getting to know you last year was something I never expected. I never thought I'd meet someone like you, let alone fall for the meanest girl I've ever known. And by meanest, I mean the meanest beautiful, the meanest kind, the meanest thoughtful, the meanest funniest, the meanest crybaby, the meanest moody, the meanest hungry, the meanest quiet, the meanest teaser, and most especially, the meanest cutie.</p>
@@ -114,6 +105,14 @@
           </div>
         </section>
         <p class="footer letter-footer">With love, into <span class="year"></span> and beyond.</p>
+        <button class="back-button" id="back-button" type="button" aria-label="Close the letter and return to the greeting">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M9 24v24a4 4 0 0 0 4 4h38a4 4 0 0 0 4-4V24"></path>
+            <path d="m9 24 23 18 23-18"></path>
+            <path d="M9 24 32 8l23 16"></path>
+          </svg>
+          Back to greeting
+        </button>
       </section>
     </main>
   </body>
