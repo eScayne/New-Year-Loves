@@ -160,10 +160,19 @@ h1 {
 
 .card > .footer {
   position: absolute;
-  right: 12px;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  left: 12px;
+  right: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(100% - 48px);
+  min-height: 38px;
+  padding: 10px 16px 9px;
   margin: 0;
+  border: 1px solid rgb(255 119 173 / 18%);
+  border-radius: 999px;
+  background: rgb(9 7 10 / 72%);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 18%);
+  backdrop-filter: blur(10px);
+  transform: translateX(50%);
 }
 
 .letter-page {
@@ -455,11 +464,16 @@ h1 {
 .footer {
   margin: 34px 0 0;
   color: #cbb6c2;
-  font-size: 0.95rem;
+  font-size: 0.82rem;
   font-style: italic;
+  letter-spacing: 0.025em;
 }
 
 .letter-footer {
+  max-width: 340px;
+  margin: 34px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 119 173 / 16%);
   text-align: center;
 }
 
