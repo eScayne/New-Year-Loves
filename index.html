@@ -3,10 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#09070a">
-    <meta name="description" content="A New Year's wish for Mary Grace.">
-    <title>Happy New Year, My Dear Grace!</title>
+    <meta name="theme-color" content="#090c1b">
+    <meta name="description" content="A New Year letter for Mary Grace, with love from Kane.">
+    <title>A Letter From My Heart — For Grace</title>
     <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
     <script src="js/gallery.js" defer></script>
@@ -15,7 +18,9 @@
     <main>
       <section class="greeting-page" id="greeting">
         <div class="card">
-          <h1>Happy New Year,<br><span>My Dear Grace! ❤️</span></h1>
+          <p class="hero-kicker">For Mary Grace Peralta</p>
+          <h1>A Letter From<br><span>My Heart</span></h1>
+          <p class="hero-subtitle">A letter for my dearest Grace</p>
           <button
             class="envelope-button"
             id="wish-button"
@@ -30,15 +35,18 @@
               <path class="envelope-heart" d="M32 31c-2-4-8-3-8 2 0 4 8 9 8 9s8-5 8-9c0-5-6-6-8-2Z"></path>
             </svg>
           </button>
-          <p class="envelope-hint">Tap the envelope to open your letter</p>
-          <p class="footer">With love, into <span class="year"></span> and beyond.</p>
+          <p class="envelope-hint">Open your letter</p>
+          <p class="footer">January 1, 2027</p>
         </div>
       </section>
 
       <section class="letter-page" id="letter-page" hidden>
         <header class="letter-header">
-          <p class="eyebrow">A New Year Letter, Just for You</p>
-          <h2>A letter for <span>Grace</span></h2>
+          <h2>Dear <span>Grace...</span></h2>
+          <button class="song-toggle" id="song-toggle" type="button" aria-pressed="false">
+            <span class="song-toggle-icon" aria-hidden="true">♫</span>
+            <span class="song-toggle-label">Play music</span>
+          </button>
         </header>
 
         <div class="song-player" aria-hidden="true">
@@ -85,9 +93,10 @@
         </article>
 
         <section class="gallery-section" aria-labelledby="gallery-title">
-          <p class="eyebrow">Little moments, kept close</p>
-          <h2 id="gallery-title">Our <span>memories.</span></h2>
-          <p class="gallery-hint">Tap the left side of a photo for the previous memory or the right side for the next. Photos also change every 10 seconds.</p>
+          <p class="eyebrow">Memories I Hold Close</p>
+          <h2 id="gallery-title">Moments Worth Remembering</h2>
+          <p class="gallery-hint">Some moments pass, but the memories they leave behind are worth keeping.</p>
+          <p class="gallery-instructions">Tap the left or right side of a photo to browse. Photos also change every 10 seconds.</p>
 
           <div
             class="gallery-carousel"
@@ -98,72 +107,97 @@
           >
             <div class="gallery-viewport">
               <div class="gallery-slides" aria-live="off">
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="1 of 15">
-                  <div class="photo-window"><img src="images/IMG_20260921_211053_915.jpg" alt="Photo memory 1" loading="lazy"></div>
-                  <figcaption><strong>One of my favorite moments</strong><span>Some moments stay with me long after the day is over.</span></figcaption>
-                </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="2 of 15">
-                  <div class="photo-window"><img src="images/IMG_20260921_211221_122.jpg" alt="Photo memory 2" loading="lazy"></div>
-                  <figcaption><strong>A little heart-to-heart</strong><span>Every little adventure feels brighter when we share it.</span></figcaption>
-                </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="3 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_FBC8607D-323B-43C0-9399-57B7FEB8796F.jpeg" alt="Photo memory 3" loading="lazy"></div>
-                  <figcaption><strong>That beautiful smile</strong><span>Your smile has a way of making an ordinary day special.</span></figcaption>
-                </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="4 of 15">
-                  <div class="photo-window"><img src="images/IMG_20260927_095846_505.jpg" alt="Photo memory 4" loading="lazy"></div>
-                  <figcaption><strong>Just us being us</strong><span>The little things feel just right when I get to be myself with you.</span></figcaption>
-                </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="5 of 15">
-                  <div class="photo-window"><img src="images/IMG_20260821_185127_329.jpg" alt="Photo memory 5" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="1 of 18">
+                  <div class="photo-window"><img src="images/IMG_20260821_185127_329.jpg" alt="Photo memory 1" loading="lazy"></div>
                   <figcaption><strong>A day worth keeping</strong><span>A day I would happily replay whenever I need a reason to smile.</span></figcaption>
                 </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="6 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_00597184-8140-48EC-9D7A-AEC62613E152.jpeg" alt="Photo memory 6" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="2 of 18">
+                  <div class="photo-window"><img src="images/IMG_20260913_112601_986.jpg" alt="Photo memory 2" loading="lazy"></div>
+                  <figcaption><strong>A September memory</strong><span>A little moment from a day worth remembering.</span></figcaption>
+                </figure>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="3 of 18">
+                  <div class="photo-window"><img src="images/IMG_20260921_211053_915.jpg" alt="Photo memory 3" loading="lazy"></div>
+                  <figcaption><strong>One of my favorite moments</strong><span>Some moments stay with me long after the day is over.</span></figcaption>
+                </figure>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="4 of 18">
+                  <div class="photo-window"><img src="images/IMG_20260921_211221_122.jpg" alt="Photo memory 4" loading="lazy"></div>
+                  <figcaption><strong>A little heart-to-heart</strong><span>Every little adventure feels brighter when we share it.</span></figcaption>
+                </figure>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="5 of 18">
+                  <div class="photo-window"><img src="images/IMG_20260921_211305_165.jpg" alt="Photo memory 5" loading="lazy"></div>
+                  <figcaption><strong>Another September moment</strong><span>One more little memory to keep close.</span></figcaption>
+                </figure>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="6 of 18">
+                  <div class="photo-window"><img src="images/IMG_20260927_095846_505.jpg" alt="Photo memory 6" loading="lazy"></div>
+                  <figcaption><strong>Just us being us</strong><span>The little things feel just right when I get to be myself with you.</span></figcaption>
+                </figure>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="7 of 18">
+                  <div class="photo-window"><img src="images/IMG20261009110557.jpg" alt="Photo memory 7" loading="lazy"></div>
+                  <figcaption><strong>A moment from October</strong><span>A favorite day, saved so we can remember it together.</span></figcaption>
+                </figure>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="8 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_00597184-8140-48EC-9D7A-AEC62613E152.jpeg" alt="Photo memory 8" loading="lazy"></div>
                   <figcaption><strong>Our silly side</strong><span>My favorite laughs are the ones we don't have to explain.</span></figcaption>
                 </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="7 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_15032254-E29F-4435-BDB6-4F3DA08C33C9.jpeg" alt="Photo memory 7" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="9 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_15032254-E29F-4435-BDB6-4F3DA08C33C9.jpeg" alt="Photo memory 9" loading="lazy"></div>
                   <figcaption><strong>A sweet little memory</strong><span>A small moment that somehow means a whole lot to me.</span></figcaption>
                 </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="8 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_38776F96-800F-42F7-9729-16D16D95F3FD.jpeg" alt="Photo memory 8" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="10 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_38776F96-800F-42F7-9729-16D16D95F3FD.jpeg" alt="Photo memory 10" loading="lazy"></div>
                   <figcaption><strong>Somewhere with you</strong><span>Wherever we are, being there together is what matters.</span></figcaption>
                 </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="9 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_3C6BF258-3E78-48CB-9EA4-88EC351462DC.jpeg" alt="Photo memory 9" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="11 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_3C6BF258-3E78-48CB-9EA4-88EC351462DC.jpeg" alt="Photo memory 11" loading="lazy"></div>
                   <figcaption><strong>One to smile about</strong><span>A memory that still brings a little warmth to my day.</span></figcaption>
                 </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="10 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_42B1BEE2-EBCE-426D-B73C-C145BFB0A54D.jpeg" alt="Photo memory 10" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="12 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_42B1BEE2-EBCE-426D-B73C-C145BFB0A54D.jpeg" alt="Photo memory 12" loading="lazy"></div>
                   <figcaption><strong>More memories to come</strong><span>Here's to all the little moments we haven't made yet.</span></figcaption>
                 </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="11 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_45492618-5E66-4AA4-A0E0-0A6349AA4752.jpeg" alt="Photo memory 11" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="13 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_45492618-5E66-4AA4-A0E0-0A6349AA4752.jpeg" alt="Photo memory 13" loading="lazy"></div>
                   <figcaption><strong>A little joy</strong><span>Being together makes even the simplest day feel special.</span></figcaption>
                 </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="12 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_65ABC0EA-0B9C-4D0F-8A4C-C58C56331E70.jpeg" alt="Photo memory 12" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="14 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_65ABC0EA-0B9C-4D0F-8A4C-C58C56331E70.jpeg" alt="Photo memory 14" loading="lazy"></div>
                   <figcaption><strong>My favorite company</strong><span>I'm grateful for every moment we get to share.</span></figcaption>
                 </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="13 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_810C5F5F-A827-4428-B4A7-02D36573A1A1.jpeg" alt="Photo memory 13" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="15 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_810C5F5F-A827-4428-B4A7-02D36573A1A1.jpeg" alt="Photo memory 15" loading="lazy"></div>
                   <figcaption><strong>Caught smiling</strong><span>Another little memory I'll always be happy to keep.</span></figcaption>
                 </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="14 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_9266A7B4-1001-47CC-B952-9C0D2BAE40AF.jpeg" alt="Photo memory 14" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="16 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_9266A7B4-1001-47CC-B952-9C0D2BAE40AF.jpeg" alt="Photo memory 16" loading="lazy"></div>
                   <figcaption><strong>Every moment matters</strong><span>Wherever we go, the best part is going together.</span></figcaption>
                 </figure>
-                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="15 of 15">
-                  <div class="photo-window"><img src="images/Messenger_creation_DCAB465F-1BF8-457C-93BC-5FFCF41CA66A.jpeg" alt="Photo memory 15" loading="lazy"></div>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="17 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_DCAB465F-1BF8-457C-93BC-5FFCF41CA66A.jpeg" alt="Photo memory 17" loading="lazy"></div>
                   <figcaption><strong>Always us</strong><span>Here's to all the memories still waiting for us.</span></figcaption>
+                </figure>
+                <figure class="memory-frame" role="group" aria-roledescription="slide" aria-label="18 of 18">
+                  <div class="photo-window"><img src="images/Messenger_creation_FBC8607D-323B-43C0-9399-57B7FEB8796F.jpeg" alt="Photo memory 18" loading="lazy"></div>
+                  <figcaption><strong>That beautiful smile</strong><span>Your smile has a way of making an ordinary day special.</span></figcaption>
                 </figure>
               </div>
             </div>
-            <p class="gallery-count" id="gallery-count" aria-live="polite">1 / 15</p>
+            <p class="gallery-count" id="gallery-count" aria-live="polite">1 / 18</p>
           </div>
         </section>
-        <p class="footer letter-footer">With love, into <span class="year"></span> and beyond.</p>
+        <section class="closing-section" aria-labelledby="closing-title">
+          <div class="closing-fireworks" aria-hidden="true">
+            <span class="firework-burst firework-burst--one"></span>
+            <span class="firework-burst firework-burst--two"></span>
+            <span class="firework-burst firework-burst--three"></span>
+          </div>
+          <div class="closing-content">
+            <p class="closing-kicker">A NEW CHAPTER BEGINS</p>
+            <h2 id="closing-title">Here's to <span>2027.</span></h2>
+            <p class="closing-message">More memories. More laughter. More of you and me.</p>
+            <p class="closing-support">Whatever this year brings, I hope we get to make some beautiful memories along the way.</p>
+            <p class="closing-signature">With love, Kane <span aria-hidden="true">♡</span></p>
+          </div>
+        </section>
         <button class="back-button" id="back-button" type="button" aria-label="Close the letter and return to the greeting">
           <svg viewBox="0 0 64 64" aria-hidden="true">
             <path d="M9 24v24a4 4 0 0 0 4 4h38a4 4 0 0 0 4-4V24"></path>

@@ -3,20 +3,39 @@ const greetingPage = document.querySelector("#greeting");
 const letterPage = document.querySelector("#letter-page");
 const backButton = document.querySelector("#back-button");
 const songPlayer = document.querySelector("#song-player");
-
-document.querySelectorAll(".year").forEach((year) => {
-  year.textContent = new Date().getFullYear();
-});
+const songToggle = document.querySelector("#song-toggle");
+const songToggleLabel = songToggle.querySelector(".song-toggle-label");
 
 envelopeButton.addEventListener("click", () => {
   greetingPage.hidden = true;
   letterPage.hidden = false;
   envelopeButton.setAttribute("aria-expanded", "true");
-  songPlayer.play().catch(() => {
-    // The browser may require another direct user gesture before playback.
-  });
   backButton.focus({ preventScroll: true });
   window.scrollTo(0, 0);
+});
+
+songToggle.addEventListener("click", async () => {
+  if (!songPlayer.paused) {
+    songPlayer.pause();
+    return;
+  }
+
+  try {
+    await songPlayer.play();
+  } catch {
+    songToggleLabel.textContent = "Music unavailable — tap to try again";
+    songToggle.setAttribute("aria-pressed", "false");
+  }
+});
+
+songPlayer.addEventListener("play", () => {
+  songToggleLabel.textContent = "Pause music";
+  songToggle.setAttribute("aria-pressed", "true");
+});
+
+songPlayer.addEventListener("pause", () => {
+  songToggleLabel.textContent = "Play music";
+  songToggle.setAttribute("aria-pressed", "false");
 });
 
 backButton.addEventListener("click", () => {
